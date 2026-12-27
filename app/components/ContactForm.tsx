@@ -1,45 +1,64 @@
+
 "use client"
 
-import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "react-toastify"
 
 type ContactFormData = {
     name: string;
-    email: string,
-    message: string
+    email: string;
+    message: string;
 }
-export default function ContactForm () {
-    const [responseMessage, setResponseMessage] = useState("")
-    const { register, handleSubmit, reset, formState: { errors, isSubmitting }, } = useForm<ContactFormData>()
+
+export default function ContactForm() {
+
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors, isSubmitting },
+    } = useForm<ContactFormData>()
 
     const onSubmit = async (data: ContactFormData) => {
-        setResponseMessage("")
 
         try {
-            const response = await fetch("/api/contact", {
+            const response = await fetch("/api/send-email", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify(data),
             })
-            const result = await response.json()
-            if(!response.ok) {
-                throw new Error(result.error || "Something went wrong")
-            }
-            setResponseMessage("Message sent successfully!")
-            reset()
-        } catch (error) {
-            setResponseMessage(error instanceof Error ? error.message : "Failed to send message")
-        }
-    } 
 
+            const result = await response.json()
+
+            if (!response.ok) {
+                throw new Error(result.message || "Something went wrong.")
+            }
+
+            toast.success(result.message)
+            reset()
+
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to send message."
+            )
+        }
+    }
 
     return (
         <div>
-            <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+            <form
+                className="flex flex-col gap-4"
+                onSubmit={handleSubmit(onSubmit)}
+            >
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="text-sm font-medium text-neutral-900">Name</label>
+                    <label htmlFor="name" className="text-sm font-medium text-neutral-900">
+                        Name
+                    </label>
+
                     <input
                         type="text"
                         id="name"
@@ -47,7 +66,10 @@ export default function ContactForm () {
                         className="w-full rounded-md border border-black/15 p-2.5 text-sm outline-none transition focus:border-[#BD6724]"
                         {...register("name", {
                             required: "Name is required",
-                            minLength: { value: 3, message: "Name must contain at least 3 characters" }
+                            minLength: {
+                                value: 3,
+                                message: "Name must contain at least 3 characters",
+                            },
                         })}
                     />
 
@@ -57,7 +79,10 @@ export default function ContactForm () {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="text-sm font-medium text-neutral-900">E-Mail</label>
+                    <label htmlFor="email" className="text-sm font-medium text-neutral-900">
+                        E-Mail
+                    </label>
+
                     <input
                         type="email"
                         id="email"
@@ -65,7 +90,10 @@ export default function ContactForm () {
                         className="w-full rounded-md border border-black/15 p-2.5 text-sm outline-none transition focus:border-[#BD6724]"
                         {...register("email", {
                             required: "Email is required",
-                            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Enter a valid email address." }
+                            pattern: {
+                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                message: "Enter a valid email address.",
+                            },
                         })}
                     />
 
@@ -75,7 +103,10 @@ export default function ContactForm () {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="message" className="text-sm font-medium text-neutral-900">Message</label>
+                    <label htmlFor="message" className="text-sm font-medium text-neutral-900">
+                        Message
+                    </label>
+
                     <textarea
                         id="message"
                         placeholder="Enter your message..."
@@ -83,7 +114,10 @@ export default function ContactForm () {
                         className="w-full rounded-md border border-black/15 p-2.5 text-sm outline-none transition focus:border-[#BD6724]"
                         {...register("message", {
                             required: "Message is required",
-                            minLength: { value: 10, message: "Message must contain at least 10 characters" }
+                            minLength: {
+                                value: 10,
+                                message: "Message must contain at least 10 characters",
+                            },
                         })}
                     />
 
@@ -101,10 +135,6 @@ export default function ContactForm () {
                         {isSubmitting ? "Sending..." : "Submit"}
                     </button>
                 </div>
-
-                {responseMessage && (
-                    <p className="text-center text-sm">{responseMessage}</p>
-                )}
             </form>
         </div>
     )
