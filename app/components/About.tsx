@@ -10,7 +10,7 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 py-16 lg:py-20 mt-20">
+    <section id="about" className="scroll-mt-20 py-16 lg:py-20 mt-30">
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-14 lg:gap-20">
           {/* Left: Portrait + Overlapping Badge */}

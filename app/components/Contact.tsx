@@ -34,7 +34,7 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 mt-20">
+    <section id="contact" className="scroll-mt-20 mt-30">
       <div className="mx-auto w-full max-w-[1140px] px-4 py-16 sm:px-6 lg:py-20">
         <div className="text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BD6724] sm:text-sm">

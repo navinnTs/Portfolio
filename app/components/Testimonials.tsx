@@ -51,7 +51,7 @@ export default function Testimonial () {
     };
 
     return (
-      <section id="testimonials" className="scroll-mt-20 py-16 lg:py-20 mt-20">
+      <section id="testimonials" className="scroll-mt-20 py-16 lg:py-20 mt-30">
         <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
           <div className="relative flex flex-col items-center justify-center">
             <h2 className="w-full text-center text-4xl font-bold leading-none whitespace-nowrap text-[#EEEEEE] select-none sm:text-6xl md:-mb-7 md:text-[96px] lg:-mb-11 lg:text-[136px] xl:-mb-12 xl:text-[156px]">
