@@ -1,18 +1,22 @@
+"use client"
 import Image from "next/image";
 
 const techStack = [
-  { src: "/html.svg", alt: "html" },
-  { src: "/css.svg", alt: "css" },
-  { src: "/tailwindcss.svg", alt: "tailwind" },
-  { src: "/React-icon.svg", alt: "react" },
-  { src: "/firebase.svg", alt: "firebase" },
-  { src: "/typescript.svg", alt: "typescript" },
-  { src: "/nextdotjs.svg", alt: "next.js" },
+  { src: "/html.svg", alt: "Html" },
+  { src: "/css.svg", alt: "CSS" },
+  { src: "/tailwindcss.svg", alt: "Tailwind" },
+  { src: "/React-icon.svg", alt: "React" },
+  { src: "/firebase.svg", alt: "Firebase" },
+  { src: "/typescript.svg", alt: "Typescript" },
+  { src: "/nextdotjs.svg", alt: "Next.js" },
 ];
 
 export default function HeroSection() {
   return (
-    <section id="home" className=" min-h-screen min-[360px]:py-22 sm:mt-0 sm:py-0">
+    <section
+      id="home"
+      className="relative min-h-screen min-[360px]:py-22 sm:mt-0 sm:py-0 "
+    >
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         <div className="flex min-h-[calc(100vh-2.5rem)] flex-col-reverse items-center justify-center gap-10 md:flex-row md:items-center md:gap-12 lg:gap-14">
           {/* Left Content */}
@@ -20,6 +24,7 @@ export default function HeroSection() {
             <h1 className="text-4xl font-bold leading-tight text-neutral-950 sm:text-5xl lg:text-6xl xl:text-7xl">
               WEB <br className="md:hidden" /> DEVELOPER
             </h1>
+
             <p className="max-w-lg text-left text-base leading-relaxed text-[#837A88] md:text-lg">
               Hi, I am Navin Ayer. A passionate Web Developer based in Chabahil,
               Kathmandu, working with a frontend team.
@@ -38,7 +43,7 @@ export default function HeroSection() {
                     key={alt}
                     type="button"
                     aria-label={alt}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition hover:-translate-y-0.5 md:h-12 md:w-12 cursor-pointer"
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition hover:-translate-y-0.5 md:h-12 md:w-12"
                   >
                     <Image
                       src={src}
@@ -54,7 +59,7 @@ export default function HeroSection() {
           </div>
 
           {/* Right Content */}
-          <div className="flex w-full items-center justify-center md:w-[42%] md:justify-end ">
+          <div className="flex w-full items-center justify-center md:w-[42%] md:justify-end">
             <div className="aspect-square w-full max-w-[380px] overflow-hidden rounded-full sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px]">
               <Image
                 src="/Me.jpeg"
@@ -62,12 +67,70 @@ export default function HeroSection() {
                 width={420}
                 height={420}
                 priority
-                className="h-full w-full cursor-pointer object-cover "
+                className="h-full w-full cursor-pointer object-cover"
               />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Animated Tech Stack Marquee */}
+      <div className="absolute bottom-5 md:bottom-15 lg:bottom-20 left-0 w-full overflow-hidden border-y border-black/5 bg-white/50 py-5 backdrop-blur-sm">
+        <div className="marquee-track flex w-max items-center">
+          {[0, 1, 2, 3].map((group) => (
+            <div
+              key={group}
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
+            >
+              {techStack.map(({ src, alt }) => (
+                <div
+                  key={`${group}-${alt}`}
+                  className="flex items-center gap-3 opacity-80 transition duration-300 hover:opacity-100 cursor-pointer"
+                >
+                  <Image
+                    src={src}
+                    alt=""
+                    width={30}
+                    height={30}
+                    className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+                  />
+
+                  <span className="whitespace-nowrap text-sm font-semibold text-[#BD6724] sm:text-base">
+                    {alt}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <style jsx>{`
+        .marquee-track {
+          animation: marquee 28s linear infinite;
+        }
+
+        .marquee-track:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track {
+            animation: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }
