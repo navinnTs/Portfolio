@@ -23,7 +23,7 @@ export default function About() {
                 alt="Navin Ayer portrait"
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 44vw, 460px"
-                className="object-cover object-top grayscale contrast-[1.05] transition-all duration-500 ease-in-out hover:grayscale-0 hover:contrast-100 cursor-pointer"
+                className="object-cover object-top cursor-pointer"
               />
             </div>
 
