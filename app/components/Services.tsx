@@ -29,7 +29,7 @@ const pillars: { title: string; icon: ReactNode; offsetOnDesktop?: boolean }[] =
 
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-20 bg-[#F9F9F9] py-16 lg:py-20">
+    <section id="services" className="scroll-mt-20 bg-[#F9F9F9] py-16 lg:py-20 mt-20">
       <div className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 px-4 sm:px-6 lg:flex-row lg:items-start lg:gap-14">
         {/* Left Column */}
         <div className="flex w-full flex-col gap-5 lg:w-1/2">

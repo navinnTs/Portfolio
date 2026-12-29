@@ -10,7 +10,7 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 py-16 lg:py-20 ">
+    <section id="about" className="scroll-mt-20 py-16 lg:py-20 mt-20">
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-14 lg:gap-20">
           {/* Left: Portrait + Overlapping Badge */}
@@ -62,7 +62,7 @@ export default function About() {
           </div>
 
           {/* Right Content */}
-          <div className="flex flex-1 flex-col">
+          <section className="flex flex-1 flex-col">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BD6724] sm:text-sm">
               About Me
             </span>
@@ -111,7 +111,7 @@ export default function About() {
                 Download CV
               </button>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </section>

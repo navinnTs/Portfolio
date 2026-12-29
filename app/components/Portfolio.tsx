@@ -36,7 +36,7 @@ const projects = [
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="scroll-mt-20 py-16 lg:py-20">
+    <section id="portfolio" className="scroll-mt-20 py-16 lg:py-20 mt-20">
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BD6724] sm:text-sm">
