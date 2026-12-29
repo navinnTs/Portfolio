@@ -33,17 +33,17 @@ export default function ContactForm() {
             const result = await response.json()
 
             if (!response.ok) {
-                throw new Error(result.message || "Something went wrong.")
+                throw new Error(result.message || "Failed to send message.")
             }
 
-            toast.success(result.message)
+            toast.success(result.message || "Message sent successfully!")
             reset()
 
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to send message."
+                    : "Something went wrong. Please try again."
             )
         }
     }
@@ -130,7 +130,7 @@ export default function ContactForm() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full cursor-pointer rounded-lg bg-[#BD6724] px-8 py-3.5 text-sm font-medium text-white transition hover:bg-[#793206] disabled:opacity-70 sm:w-auto sm:text-base"
+                        className="w-full cursor-pointer rounded-lg bg-[#BD6724] px-8 py-3.5 text-sm font-medium text-white transition hover:bg-[#793206] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:text-base"
                     >
                         {isSubmitting ? "Sending..." : "Submit"}
                     </button>
