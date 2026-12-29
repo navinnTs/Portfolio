@@ -1,32 +1,34 @@
+
 "use client";
 
 import Image from "next/image";
 
 const highlights = [
-  "technology is supported by Facebook.",
-  "a lot of third-party plugins and components.",
-  "very good performance when comparing with other cross-platform frameworks.",
+  "Building responsive and user-friendly web interfaces.",
+  "Creating reusable components with React and Next.js.",
+  "Writing clean, maintainable code while continuously learning modern web technologies.",
 ];
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 py-16 lg:py-20 mt-30">
-      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
-        <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-14 lg:gap-20">
-          {/* Left: Portrait + Overlapping Badge */}
-          <div className="relative mx-auto w-full max-w-[460px] md:mx-0 md:w-[44%] md:max-w-none md:shrink-0">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl md:aspect-auto md:h-[520px] lg:h-[580px]">
+    <section id="about" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 ">
+        <div className="flex flex-col gap-12 md:flex-row md:items-center md:gap-12 lg:gap-20 ">
+
+          {/* Left: Portrait + Experience Badge */}
+          <div className="relative mx-auto w-full max-w-[400px] md:mx-0 md:w-[44%] md:max-w-none md:shrink-0 lg:max-w-[460px]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl md:aspect-auto md:h-[460px] lg:h-[540px] xl:h-[580px]">
               <Image
-                src="/AboutBoyImg.avif"
+                src="/Me.jpeg"
                 alt="Navin Ayer portrait"
                 fill
-                sizes="(max-width: 768px) 100vw, 44vw"
-                className="object-cover object-top grayscale contrast-[1.05]"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 44vw, 460px"
+                className="object-cover object-top grayscale contrast-[1.05] transition-all duration-500 ease-in-out hover:grayscale-0 hover:contrast-100 cursor-pointer"
               />
             </div>
 
-            {/* Rotating Experience Badge */}
-            <div className="absolute right-3 bottom-3 z-10 flex h-28 w-28 items-center justify-center rounded-full border border-black/5 bg-white shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:h-32 sm:w-32 md:-right-10 md:bottom-4 lg:-right-12 lg:h-40 lg:w-40">
+            {/* Rotating Badge */}
+            <div className="absolute right-3 bottom-3 z-10 flex h-28 w-28 items-center justify-center rounded-full border border-black/5 bg-white shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:right-5 sm:bottom-5 sm:h-32 sm:w-32 md:-right-7 md:bottom-4 lg:-right-12 lg:h-40 lg:w-40">
               <svg
                 viewBox="0 0 120 120"
                 className="h-full w-full animate-[spin_14s_linear_infinite]"
@@ -38,6 +40,7 @@ export default function About() {
                     d="M 60, 60 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
                   />
                 </defs>
+
                 <text
                   fill="#737373"
                   fontSize="5.4"
@@ -50,68 +53,86 @@ export default function About() {
                     textLength="205"
                     lengthAdjust="spacing"
                   >
-                    YEARS OF BEST AND SUCCESSFUL WORK EXPERIENCE.
+                     PASSION FOR BUILDING MODERN WEB EXPERIENCES.
                   </textPath>
                 </text>
               </svg>
 
-              <span className="absolute text-3xl font-bold text-[#1f7a4c] sm:text-4xl lg:text-5xl">
-                4
+              <span className="absolute text-3xl font-bold text-[#BD6724] sm:text-4xl lg:text-5xl">
+                  &lt;/&gt;
               </span>
             </div>
           </div>
 
           {/* Right Content */}
-          <section className="flex flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#BD6724] sm:text-sm">
               About Me
             </span>
-            <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-neutral-950 sm:text-4xl">
+
+            <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl">
               Web Developer
             </h2>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#837A88]">
-              I am a passionate Web Developer, and I am incredibly committed to
-              my work. Over the course of four years as a professional web
-              developer, I have gained the required skills and knowledge to help
-              you with your project.
+            <p className="mt-5 text-sm leading-7 text-[#837A88] sm:mt-6 sm:text-base sm:leading-8 lg:text-[17px]">
+              I am a passionate Frontend Developer and currently working as
+              an intern, continuously improving my skills through real-world
+              projects and hands-on experience. I enjoy building clean,
+              responsive, and user-friendly web interfaces using modern
+              technologies like React and Next.js.
             </p>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#837A88]">
-              I am focused on React technologies which bring a lot of benefits to
-              my clients:
+            <p className="mt-4 text-sm leading-7 text-[#837A88] sm:mt-5 sm:text-base sm:leading-8 lg:text-[17px]">
+              I focus on building responsive, reusable, and user-friendly web
+              experiences:
             </p>
 
-            <ul className="mt-4 flex max-w-xl flex-col gap-2.5 text-base text-[#837A88]">
+            {/* Highlights */}
+            <ul className="mt-4 flex flex-col gap-3 text-sm leading-7 text-[#837A88] sm:text-base sm:leading-7 lg:text-[17px]">
               {highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span aria-hidden="true" className="leading-relaxed">
-                    -
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 font-semibold text-[#BD6724]"
+                  >
+                    ✓
                   </span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8">
+            {/* Signature */}
+            <div className="mt-7 sm:mt-8">
               <Image
                 src="/Logo.png"
                 alt="Navin Ayer signature"
                 width={180}
                 height={72}
-                className="h-auto w-36 object-contain sm:w-44"
+                className="h-auto w-32 object-contain sm:w-40 lg:w-44"
               />
             </div>
 
-            <div className="mt-6">
-              <button
-                type="button"
-                className="cursor-pointer rounded-lg bg-[#BD6724] px-8 py-3.5 text-sm font-medium text-white transition hover:bg-[#a6581c] sm:text-base"
+            {/* CV Buttons */}
+            <div className="mt-6 flex w-full flex-col gap-3 min-[400px]:flex-row sm:gap-4">
+              <a
+                href="/MyResume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-[#BD6724] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#a6581c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD6724] min-[400px]:w-auto sm:px-8 sm:py-3.5 sm:text-base"
+              >
+                Show CV
+              </a>
+
+              <a
+                href="/MyResume.pdf"
+                download="Navin-Ayer-CV.pdf"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-[#BD6724] px-6 py-3 text-sm font-medium text-[#BD6724] transition hover:bg-[#BD6724] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD6724] min-[400px]:w-auto sm:px-8 sm:py-3.5 sm:text-base"
               >
                 Download CV
-              </button>
+              </a>
             </div>
-          </section>
+          </div>
         </div>
       </div>
     </section>

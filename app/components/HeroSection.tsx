@@ -12,9 +12,9 @@ const techStack = [
 
 export default function HeroSection() {
   return (
-    <section id="home" className="scroll-mt-20 pt-30">
-      <div className="mx-auto w-full max-w-[1140px] px-4 py-16 sm:px-6 lg:py-20">
-        <div className="flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-12 lg:gap-14">
+    <section id="home" className="scroll-mt-20  min-h-screen ">
+      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
+        <div className="flex min-h-[calc(100vh-2.5rem)] flex-col-reverse items-center justify-center gap-10 md:flex-row md:items-center md:gap-12 lg:gap-14">
           {/* Left Content */}
           <div className="flex w-full flex-col gap-6 md:w-[58%]">
             <h1 className="text-4xl font-bold leading-tight text-neutral-950 sm:text-5xl lg:text-6xl xl:text-7xl">
@@ -38,7 +38,7 @@ export default function HeroSection() {
                     key={alt}
                     type="button"
                     aria-label={alt}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition hover:-translate-y-0.5 md:h-12 md:w-12"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition hover:-translate-y-0.5 md:h-12 md:w-12 cursor-pointer"
                   >
                     <Image
                       src={src}
@@ -57,12 +57,12 @@ export default function HeroSection() {
           <div className="flex w-full items-center justify-center md:w-[42%] md:justify-end  mt-15">
             <div className="aspect-square w-full max-w-[310px] overflow-hidden rounded-full sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px]">
               <Image
-                src="/MyPic.avif"
+                src="/Me.jpeg"
                 alt="Navin Ayer portrait"
                 width={420}
                 height={420}
                 priority
-                className="h-full w-full object-cover grayscale contrast-[1.05]"
+                className="h-full w-full object-cover grayscale contrast-[1.05] transition-all duration-500 ease-in-out hover:grayscale-0 hover:contrast-100 cursor-pointer"
               />
             </div>
           </div>
