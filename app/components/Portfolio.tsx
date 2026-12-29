@@ -62,7 +62,7 @@ export default function Portfolio() {
         </div>
 
         {/* Project Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 ">
           {projects.map(({ title, description, image, href }) => (
             <Link
               key={title}
@@ -70,7 +70,7 @@ export default function Portfolio() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${title} project`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-black/5 bg-white shadow-[0_8px_24px_-4px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-6px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD6724]"
+              className="group relative w-full overflow-hidden rounded-xl border border-black/5 bg-white shadow-[0_8px_24px_-4px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-6px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD6724] aspect-[4/3]"
             >
               {/* Project Image */}
               <Image

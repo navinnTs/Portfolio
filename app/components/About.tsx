@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 
 const highlights = [
   "Building responsive and user-friendly web interfaces.",
@@ -10,8 +11,24 @@ const highlights = [
 ];
 
 export default function About() {
+  const [showCVModal, setShowCVModal] = useState(false);
+
+  const handleDownloadCV = () => {
+  const link = document.createElement("a");
+  link.href = "/MyResume.pdf";
+  link.download = "Navin_Ayer_CV.pdf";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setShowCVModal(false);
+};
+
+
+
   return (
-    <section id="about" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+    <section id="about" className="">
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 ">
         <div className="flex flex-col gap-12 md:flex-row md:items-center md:gap-12 lg:gap-20 ">
 
@@ -124,14 +141,54 @@ export default function About() {
                 Show CV
               </a>
 
-              <a
-                href="/MyResume.pdf"
-                download="Navin-Ayer-CV.pdf"
-                className="inline-flex w-full items-center justify-center rounded-lg border border-[#BD6724] px-6 py-3 text-sm font-medium text-[#BD6724] transition hover:bg-[#BD6724] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD6724] min-[400px]:w-auto sm:px-8 sm:py-3.5 sm:text-base"
+              <button
+                onClick={() => setShowCVModal(true)}
+                className="inline-flex w-full items-center justify-center rounded-lg border border-[#BD6724] px-6 py-3 text-sm font-medium text-[#BD6724] transition hover:bg-[#BD6724] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD6724] min-[400px]:w-auto sm:px-8 sm:py-3.5 sm:text-base cursor-pointer"
               >
                 Download CV
-              </a>
+              </button>
             </div>
+
+            {showCVModal && (
+  <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-modal-title"
+      className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+    >
+      <h2
+        id="cv-modal-title"
+        className="text-xl font-bold text-neutral-900 sm:text-2xl"
+      >
+        Download CV?
+      </h2>
+
+      <p className="mt-3 text-sm leading-6 text-gray-600">
+        Are you sure you want to download my CV? The PDF file will be saved
+        to your device.
+      </p>
+
+      <div className="mt-7 flex justify-end gap-3">
+        <button
+          type="button"
+          onClick={() => setShowCVModal(false)}
+          className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 cursor-pointer"
+        >
+          Cancel
+        </button>
+
+        <button
+        type="button"
+             onClick={handleDownloadCV}
+          className="rounded-lg bg-[#BD6724] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#a9581c] cursor-pointer"
+        >
+          Download CV
+        </button>
+      </div>
+    </div>
+  </div>
+)}
           </div>
         </div>
       </div>

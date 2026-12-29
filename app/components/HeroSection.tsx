@@ -12,7 +12,7 @@ const techStack = [
 
 export default function HeroSection() {
   return (
-    <section id="home" className="scroll-mt-20  min-h-screen mt-15 sm:mt-0 py-8 sm:py-0">
+    <section id="home" className=" min-h-screen min-[360px]:py-22 sm:mt-0 sm:py-0">
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         <div className="flex min-h-[calc(100vh-2.5rem)] flex-col-reverse items-center justify-center gap-10 md:flex-row md:items-center md:gap-12 lg:gap-14">
           {/* Left Content */}

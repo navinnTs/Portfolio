@@ -36,7 +36,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="mt-20 scroll-mt-20 bg-[#F9F9F9] py-16 sm:py-20 lg:mt-24 lg:py-24"
+      className="mt-20 bg-[#F9F9F9] py-16 sm:py-20 lg:mt-24 lg:py-24"
     >
       <div className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 px-4 sm:px-6 lg:flex-row lg:items-start lg:gap-14">
         {/* Left Column */}
@@ -74,7 +74,7 @@ export default function Services() {
                 </div>
 
                 <div
-                  className="h-1 w-full overflow-hidden rounded-full bg-black/10"
+                  className="h-1 w-full overflow-hidden rounded-full bg-black/10 "
                   role="progressbar"
                   aria-label={`${name} skill level`}
                   aria-valuenow={level}
@@ -92,7 +92,7 @@ export default function Services() {
         </div>
 
         {/* Right Column: Responsive Card Grid */}
-        <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:w-1/2 lg:items-start">
+        <div className="grid w-full grid-cols-2 gap-5 sm:grid-cols-2 sm:gap-6 lg:w-1/2 lg:items-start ">
           {pillars.map(({ title, icon, offsetOnDesktop }) => (
             <div
               key={title}
