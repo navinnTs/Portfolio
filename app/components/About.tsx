@@ -29,7 +29,7 @@ export default function About() {
 
   return (
     <section id="about" className="">
-      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 ">
+      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 mt-10 md:mt-0">
         <div className="flex flex-col gap-12 md:flex-row md:items-center md:gap-12 lg:gap-20 ">
 
           {/* Left: Portrait + Experience Badge */}
