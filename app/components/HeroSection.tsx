@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Image from "next/image";
 
 const techStack = [
@@ -15,9 +15,9 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen min-[360px]:py-22 sm:mt-0 sm:py-0 "
+      className="relative min-h-screen min-[360px]:py-22 sm:mt-0 sm:py-0"
     >
-      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 ">
         <div className="flex min-h-[calc(100vh-2.5rem)] flex-col-reverse items-center justify-center gap-10 md:flex-row md:items-center md:gap-12 lg:gap-14">
           {/* Left Content */}
           <div className="flex w-full flex-col gap-6 md:w-[58%]">
@@ -74,41 +74,60 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Animated Tech Stack Marquee */}
-      <div className="absolute bottom-5 md:bottom-15 lg:bottom-20 left-0 w-full overflow-hidden border-y border-black/5 bg-white/50 py-5 backdrop-blur-sm">
-        <div className="marquee-track flex w-max items-center">
-          {[0, 1, 2, 3].map((group) => (
-            <div
-              key={group}
-              aria-hidden="true"
-              className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
-            >
-              {techStack.map(({ src, alt }) => (
-                <div
-                  key={`${group}-${alt}`}
-                  className="flex items-center gap-3 opacity-80 transition duration-300 hover:opacity-100 cursor-pointer"
-                >
-                  <Image
-                    src={src}
-                    alt=""
-                    width={30}
-                    height={30}
-                    className="h-7 w-7 object-contain sm:h-8 sm:w-8"
-                  />
+     {/* Animated Tech Stack Marquee */}
+      <div className="absolute bottom-5 left-0 w-full border-black/5 bg-white/50 py-5 backdrop-blur-sm md:bottom-15 lg:bottom-20">
+        <div className="marquee-mask mx-auto w-full max-w-[1140px] overflow-hidden px-4 sm:px-6">
+          <div className="marquee-track flex w-max items-center will-change-transform">
+            {[0, 1, 2, 3].map((group) => (
+              <div
+                key={group}
+                aria-hidden="true"
+                className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
+              >
+                {techStack.map(({ src, alt }) => (
+                  <div
+                    key={`${group}-${alt}`}
+                    className="flex cursor-pointer items-center gap-3 opacity-80 transition duration-300 hover:opacity-100"
+                  >
+                    <Image
+                      src={src}
+                      alt=""
+                      width={30}
+                      height={30}
+                      className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+                    />
 
-                  <span className="whitespace-nowrap text-sm font-semibold text-[#BD6724] sm:text-base">
-                    {alt}
-                  </span>
-                </div>
-              ))}
-            </div>
-          ))}
+                    <span className="whitespace-nowrap text-sm font-semibold text-[#BD6724] sm:text-base">
+                      {alt}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       <style jsx>{`
+        .marquee-mask {
+          -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%
+          );
+          mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            black 10%,
+            black 90%,
+            transparent 100%
+          );
+        }
+
         .marquee-track {
-          animation: marquee 28s linear infinite;
+          animation: marquee 17s linear infinite;
         }
 
         .marquee-track:hover {
@@ -117,11 +136,11 @@ export default function HeroSection() {
 
         @keyframes marquee {
           from {
-            transform: translateX(0);
+            transform: translate3d(0, 0, 0);
           }
 
           to {
-            transform: translateX(-50%);
+            transform: translate3d(-25%, 0, 0);
           }
         }
 
