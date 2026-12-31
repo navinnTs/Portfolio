@@ -36,7 +36,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="mt-20 bg-[#F9F9F9] py-16 sm:py-20 lg:mt-24 lg:py-24"
+      className="mt-20"
     >
       <div className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 px-4 sm:px-6 lg:flex-row lg:items-start lg:gap-14">
         {/* Left Column */}

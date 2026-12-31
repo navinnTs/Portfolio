@@ -74,7 +74,7 @@ export default function Testimonial() {
   return (
     <section
       id="testimonials"
-      className="mt-20 scroll-mt-20 py-4 sm:mt-24 lg:mt-28"
+      className="mt-20"
     >
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         <div className="relative flex flex-col items-center justify-center">

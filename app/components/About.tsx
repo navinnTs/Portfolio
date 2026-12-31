@@ -112,7 +112,7 @@ export default function About() {
                     aria-hidden="true"
                     className="mt-0.5 shrink-0 font-semibold text-[#BD6724]"
                   >
-                    ✓
+                    -
                   </span>
                   <span>{item}</span>
                 </li>

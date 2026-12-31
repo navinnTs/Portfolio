@@ -45,7 +45,7 @@ export default function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="mt-20 scroll-mt-20 py-4 sm:mt-24 lg:mt-28"
+      className="mt-20"
     >
       <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
         {/* Section Heading */}

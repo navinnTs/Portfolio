@@ -75,7 +75,7 @@ export default function HeroSection() {
       </div>
 
      {/* Animated Tech Stack Marquee */}
-      <div className="absolute bottom-5 left-0 w-full border-black/5 bg-white/50 py-5 backdrop-blur-sm md:bottom-15 lg:bottom-20">
+      <div className="absolute bottom-0 left-0 w-full border-black/5 bg-white/50 py-5 backdrop-blur-sm md:bottom-15">
         <div className="marquee-mask mx-auto w-full max-w-[1140px] overflow-hidden px-4 sm:px-6">
           <div className="marquee-track flex w-max items-center will-change-transform">
             {[0, 1, 2, 3].map((group) => (
