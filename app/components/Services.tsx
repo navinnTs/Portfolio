@@ -30,7 +30,6 @@ const pillars: {
     icon: <SiDevelopmentcontainers size={32} />,
     offsetOnDesktop: true,
   },
-  { title: "Maintain", icon: <IoSettingsOutline size={34} /> },
 ];
 
 // Shared entrance animation
@@ -126,47 +125,6 @@ export default function Services() {
             smooth user experience.
           </motion.p>
 
-          {/* Skill Bars */}
-          <motion.div
-            variants={containerVariants}
-            className="mt-4 flex w-full flex-col gap-6"
-          >
-            {skills.map(({ name, level }) => (
-              <motion.div
-                key={name}
-                variants={itemVariants}
-                className="flex flex-col gap-2"
-              >
-                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider sm:text-sm">
-                  <span className="text-neutral-900">{name}</span>
-                  <span className="font-normal tabular-nums text-[#837A88]">
-                    {level}%
-                  </span>
-                </div>
-
-                <div
-                  className="h-1 w-full overflow-hidden rounded-full bg-black/10"
-                  role="progressbar"
-                  aria-label={`${name} skill level`}
-                  aria-valuenow={level}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  <motion.div
-                    initial={{ width: "0%" }}
-                    whileInView={{ width: `${level}%` }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 1,
-                      ease: "easeOut",
-                      delay: 0.15,
-                    }}
-                    className="h-full rounded-full bg-[#BD6724]"
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
         </motion.div>
 
         {/* Right Column: Responsive Card Grid */}
